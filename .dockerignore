@@ -1,0 +1,10 @@
+*
+!package*.json
+!prisma/schema.prisma
+!index.html
+!*.config.*
+!tsconfig.json
+!public/**
+!src/**
+!server/index.ts
+!server/manage.mjs

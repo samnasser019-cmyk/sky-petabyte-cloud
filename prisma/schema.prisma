@@ -1,0 +1,73 @@
+// Prisma Schema for Sky Petabyte Corporate Platform
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Session {
+  digest String @id
+  userId String
+  expires DateTime
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@index([expires])
+}
+
+model User {
+  sessions Session[]
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  password_hash String
+  role          String   @default("USER")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    String   // طاقة شمسية، كاميرات ومراقبة، شبكات، أجهزة كمبيوتر، طابعات
+  price       Float
+  discount    Float    @default(0)
+  image_url   String?
+  brand       String   // Dell, HP, Lenovo, Asus, Hikvision, Dahua, D-Tech...
+  in_stock    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    String   // طاقة شمسية، كاميرات، شبكات، عتاد، استشارات
+  icon        String   // SunMedium, ShieldCheck, Network, Monitor, etc.
+  features    String   // JSON string of feature bullet points
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model QuoteRequest {
+  id           String   @id @default(cuid())
+  client_name  String
+  phone        String
+  email        String?
+  project_type String   // طاقة شمسية، كاميرات، شبكات، كمبيوتر...
+  budget       String?
+  details      String?
+  status       String   @default("جديد") // جديد، قيد التنفيذ، تم التواصل، مكتمل، ملغي
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique // phone1, phone2, address, email, working_hours, whatsapp...
+  value     String
+  updatedAt DateTime @updatedAt
+}

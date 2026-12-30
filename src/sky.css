@@ -1,0 +1,24 @@
+.sky,.account{background:#071526;color:#f5f8ff;min-height:100vh}
+.sky>header{border-bottom:1px solid #213349;background:#081729}
+.skybar,.intro,.choices{width:min(1160px,91%);margin:auto}
+.skybar,.identity,.access,.access a,.skybar nav,.actions,.actions a,.sun,.choices a{display:flex;align-items:center;gap:12px}
+.skybar{justify-content:space-between;min-height:82px;font-size:15px}
+.identity{font-size:20px;font-weight:800}.identity img{width:48px;height:48px;object-fit:contain;border-radius:12px}
+.skybar nav{gap:28px;color:#b9c9dc}.skybar a:hover,.skybar [aria-current],.account a,.choices svg{color:#61d9ed}
+.access a{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.access button{color:#ffa985}
+.access{border:1px solid #344962;border-radius:12px;padding:9px 14px}
+.intro{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:4%;padding:clamp(50px,7vw,112px) 0}
+.intro>svg{width:100%;background:radial-gradient(ellipse,#f8992b20,transparent 70%)}
+.eyebrow{font-size:14px;color:#78d5e6;font-weight:600}
+.intro h1{font-weight:800;font-size:clamp(34px,4.4vw,60px);line-height:1.42;margin:16px 0}.intro em{font-style:normal;color:#ffb65c}
+.intro p{font-size:18px;line-height:1.95;color:#b6c8dc;max-width:480px}
+.actions{margin-top:30px;flex-wrap:wrap}
+.sun,.actions a{padding:14px 21px;border-radius:12px;font-weight:800;justify-content:center}
+.sun{display:inline-flex;color:#111c29;background:#ffb356}.sun:hover{background:#ffc580}.actions a{border:1px solid #3c526b}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:50px}
+.choices a{padding:23px;background:#0e2239;border:1px solid #213851;border-radius:16px;font-weight:700}
+.choices a:hover{border-color:#61d9ed}.choices svg:last-child{margin-inline-start:auto}
+.account{display:grid;place-items:center;padding:24px}.account form{width:min(100%,430px);background:#10243b;padding:32px;border-radius:20px;border:1px solid #2a435f;display:grid;gap:18px}
+.account h1{font-size:28px;font-weight:800}.account input{display:block;width:100%;background:#081729;border:1px solid #49617c;border-radius:10px;padding:12px;margin-top:6px;color:white}
+.account label{min-width:0}.account small{color:#a7bfd6}
+@media(max-width:900px){.skybar{flex-wrap:wrap;padding:16px 0}.skybar nav{order:3;justify-content:space-between;width:100%;gap:6px;font-size:13px}.intro{grid-template-columns:1fr;padding:40px 0;gap:20px}.intro>svg{max-width:380px;margin:auto}.choices{grid-template-columns:1fr}.actions>*{font-size:14px;padding:12px!important}.identity{font-size:16px;gap:6px}.access{font-size:13px;padding:8px}.access a{max-width:110px}.identity img{width:36px;height:36px}.account form{padding:20px;grid-template-columns:minmax(0,1fr)}.account{grid-template-columns:minmax(0,1fr);justify-items:center}}
