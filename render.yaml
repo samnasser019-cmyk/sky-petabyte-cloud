@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: sky-petabyte-cloud
+    runtime: image
+    plan: free
+    region: frankfurt
+    image:
+      url: docker.io/samnassir28/sky-petabyte-cloud:demo-b21b0c4
